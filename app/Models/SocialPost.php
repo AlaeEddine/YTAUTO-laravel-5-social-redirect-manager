@@ -56,6 +56,11 @@ class SocialPost extends Model
             ->where('scheduled_at', '<=', now());
     }
 
+    public function scopeScheduled(Builder $query): Builder
+    {
+        return $query->where('status', self::STATUS_SCHEDULED);
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', self::STATUS_PUBLISHED);
