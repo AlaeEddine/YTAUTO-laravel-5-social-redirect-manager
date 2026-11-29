@@ -48,9 +48,9 @@
                 <tr><th>Clics uniques</th><td>{{ number_format($clicksUnique) }}</td></tr>
                 <tr><th>Vers chaîne FR</th><td>{{ number_format($frClicks) }}</td></tr>
                 <tr><th>Vers chaîne AR</th><td>{{ number_format($arClicks) }}</td></tr>
-                @forelse($clicksByPlatform as $row)
+                @foreach($clicksByPlatform as $row)
                     <tr><th>Clics {{ $row['platform'] }}</th><td>{{ number_format($row['n']) }}</td></tr>
-                @endforelse
+                @endforeach
             </table>
         @else
             <p class="hint">Tracking <strong>indisponible</strong> : <code>L5_PUBLIC_BASE_URL</code> n'est pas configuré.
