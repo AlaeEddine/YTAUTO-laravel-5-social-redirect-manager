@@ -23,10 +23,6 @@
         <a href="{{ route('l5.errors') }}" @class(['active' => request()->routeIs('l5.errors')])>Erreurs</a>
         <a href="{{ route('l5.settings') }}" @class(['active' => request()->routeIs('l5.settings*')])>Paramètres</a>
     </nav>
-    <form method="POST" action="{{ route('l5.logout') }}">
-        @csrf
-        <button class="btn small">Déconnexion</button>
-    </form>
 </header>
 
 <main class="container">
