@@ -46,13 +46,7 @@ Route::get('/social/{platform}/callback', [AccountsController::class, 'callback'
 |--------------------------------------------------------------------------
 */
 
-Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLogin'])->name('l5.login');
-    Route::post('/login', [AuthController::class, 'login'])->name('l5.login.submit');
-});
-
-Route::middleware('l5.auth')->prefix('/')->name('l5.')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::prefix('/')->name('l5.')->group(function () {
 
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
