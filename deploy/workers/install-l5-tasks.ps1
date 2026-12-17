@@ -1,4 +1,4 @@
-# =============================================================================
+﻿# =============================================================================
 #  YTautomation L5 - installation des taches Windows (demarrage auto)
 #  Cree DEUX taches planifiees au logon :
 #   - YTautomation-L5-Worker    : queue worker supervisé (l5-worker.ps1)

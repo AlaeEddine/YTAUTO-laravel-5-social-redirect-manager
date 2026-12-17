@@ -38,12 +38,19 @@ class AccountsController extends Controller
         try {
             $redirect = $oauth->buildAuthorizationRedirect($platform);
         } catch (Throwable $e) {
-            return back()->with('error', $e->getMessage());
+            $message = $e->getMessage();
+            if (request()->expectsJson() || request()->boolean('raw')) {
+                return response()->json(['error' => $message], 422);
+            }
+
+            // Toujours revenir au centre OAuth, meme sur un acces direct sans
+            // Referer (sinon Laravel retombe sur http://localhost).
+            return redirect()->route('l5.accounts')->with('error', $message);
         }
 
         // La reponse de l'API JSON est utilisee quand le vhost n'est pas
         // encore operationnel : URL affichable manuellement.
-        if (request()->boolean('raw')) {
+        if (request()->expectsJson() || request()->boolean('raw')) {
             return response()->json(['authorize_url' => $redirect['url']]);
         }
 

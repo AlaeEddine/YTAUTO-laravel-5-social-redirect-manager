@@ -1,11 +1,11 @@
-<?php
+﻿<?php
 
 use Illuminate\Support\Facades\Schedule;
 
 /*
 |--------------------------------------------------------------------------
-| Scheduler L5 — configuré, découplé du planning L4, et activé par la
-| tâche Windows "l5-scheduler" (voir deploy/workers/).
+| Scheduler L5 â€” configurÃ©, dÃ©couplÃ© du planning L4, et activÃ© par la
+| tÃ¢che Windows "l5-scheduler" (voir deploy/workers/).
 |--------------------------------------------------------------------------
 */
 
@@ -49,4 +49,5 @@ Schedule::command('l5:analytics:sync')->dailyAt('02:30');
 // Nettoyage : purge des liens expires > 90 jours (conservation des clics).
 Schedule::call(function () {
     \App\Models\TrackingLink::where('expires_at', '<', now()->subDays(90))->update(['is_active' => false]);
-})->weeklyOn('monday', '03:00');
+})->weeklyOn(1, '03:00');
+

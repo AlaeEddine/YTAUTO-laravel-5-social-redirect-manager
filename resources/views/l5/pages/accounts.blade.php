@@ -32,12 +32,14 @@
             </tr>
         </table>
 
-        @if($info['configured'])
-            <form method="POST" action="{{ route('l5.accounts.connect', $platform) }}">
-                @csrf
-                <button class="btn">Connecter un compte {{ ucfirst($platform) }}</button>
-            </form>
-        @endif
+        <div style="display:flex;gap:.75rem;align-items:center;margin:.5rem 0 1rem;flex-wrap:wrap">
+            <a class="btn {{ $info['configured'] ? '' : 'small' }}" href="{{ route('l5.accounts.connect', $platform) }}">
+                Connecter un compte {{ ucfirst($platform) }}
+            </a>
+            @unless($info['configured'])
+                <span class="hint">Configuration OAuth manquante dans <code>.env</code> (client/app credentials {{ $platform }}). Le bouton affichera l'erreur exacte.</span>
+            @endunless
+        </div>
 
         <table class="tbl">
             <thead><tr><th>Compte</th><th>ID externe</th><th>Statut</th><th>Expiration token</th><th>Capacités vérifiées</th><th>Dernier contrôle</th><th>Actions</th></tr></thead>

@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\AccountsController;
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CampaignsController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PostsController;
@@ -31,9 +30,8 @@ Route::get('/health', [TrackingController::class, 'health']);
 |--------------------------------------------------------------------------
 */
 
-Route::get('/social/{platform}/connect', [AccountsController::class, 'connect'])
+Route::match(['GET', 'POST'], '/social/{platform}/connect', [AccountsController::class, 'connect'])
     ->whereIn('platform', ['facebook', 'instagram', 'tiktok', 'linkedin'])
-    ->middleware('l5.auth')
     ->name('l5.accounts.connect');
 
 Route::get('/social/{platform}/callback', [AccountsController::class, 'callback'])

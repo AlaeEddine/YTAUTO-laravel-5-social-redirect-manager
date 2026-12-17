@@ -1,4 +1,4 @@
-# =============================================================================
+﻿# =============================================================================
 #  YTautomation L5 - worker de queue supervisé (PowerShell)
 #  Boucle type "supervisor" : relance php artisan queue:work s'il s'arrete,
 #  verifie le fichier de restart, journalise, evite les doubles workers par
@@ -56,7 +56,7 @@ try {
 
         # File de queue : l5-default (connexion l5-database)
         $args = @("artisan", "queue:work", "l5-database", "--queue=l5-default", "--tries=3",
-                  "--sleep=2", "--timeout=300", "--max-time=3600", "--stop-when-empty=false")
+                  "--sleep=2", "--timeout=300", "--max-time=3600")
         if ($restart) { $args += "--restart" }
 
         Log "Lancement : $php $($args -join ' ')"

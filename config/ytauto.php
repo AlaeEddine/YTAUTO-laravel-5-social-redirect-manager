@@ -108,22 +108,24 @@ return [
 
         'facebook' => [
             'enabled' => (bool) env('L5_FACEBOOK_ENABLED', true),
-            'app_id' => env('L5_FACEBOOK_APP_ID'),
-            'app_secret' => env('L5_FACEBOOK_APP_SECRET'),
+            // Accepte le nom canonique (APP_ID) et l'alias deja present dans
+            // certains .env (CLIENT_ID) : aucun identifiant n'est invente.
+            'app_id' => env('L5_FACEBOOK_APP_ID') ?: env('L5_FACEBOOK_CLIENT_ID'),
+            'app_secret' => env('L5_FACEBOOK_APP_SECRET') ?: env('L5_FACEBOOK_CLIENT_SECRET'),
             'graph_version' => env('L5_FACEBOOK_GRAPH_VERSION', 'v27.0'),
             'scopes' => array_values(array_filter(explode(',', env('L5_FACEBOOK_SCOPES', 'pages_show_list,pages_manage_posts,pages_read_engagement')))),
         ],
 
         'instagram' => [
             'enabled' => (bool) env('L5_INSTAGRAM_ENABLED', true),
-            'app_id' => env('L5_INSTAGRAM_APP_ID'),
-            'app_secret' => env('L5_INSTAGRAM_APP_SECRET'),
+            'app_id' => env('L5_INSTAGRAM_APP_ID') ?: env('L5_INSTAGRAM_CLIENT_ID'),
+            'app_secret' => env('L5_INSTAGRAM_APP_SECRET') ?: env('L5_INSTAGRAM_CLIENT_SECRET'),
             'scopes' => array_values(array_filter(explode(',', env('L5_INSTAGRAM_SCOPES', 'instagram_business_basic,instagram_business_content_publish')))),
         ],
 
         'tiktok' => [
             'enabled' => (bool) env('L5_TIKTOK_ENABLED', true),
-            'client_key' => env('L5_TIKTOK_CLIENT_KEY'),
+            'client_key' => env('L5_TIKTOK_CLIENT_KEY') ?: env('L5_TIKTOK_CLIENT_ID'),
             'client_secret' => env('L5_TIKTOK_CLIENT_SECRET'),
             'scopes' => array_values(array_filter(explode(',', env('L5_TIKTOK_SCOPES', 'user.info.basic,video.publish')))),
         ],
@@ -150,6 +152,13 @@ return [
         'dedup_window_hours' => (int) env('L5_TRACKING_DEDUP_WINDOW_HOURS', 24),
         // Robots / agents obvious : clic ignore (pas de donnee enregistree).
         'bot_user_agent_patterns' => ['bot', 'crawler', 'spider', 'facebookexternalhit', 'preview', 'slack', 'whatsapp', 'twitterbot'],
+    ],
+
+    'l6_attribution' => [
+        'base_url' => rtrim((string) env('L6_ATTRIBUTION_BASE_URL', ''), '/'),
+        'ingest_path' => (string) env('L6_ATTRIBUTION_INGEST_PATH', '/api/v1/attribution/l5/ingest'),
+        'secret' => (string) env('L6_ATTRIBUTION_INGEST_SECRET', ''),
+        'timeout_seconds' => max(2, min(30, (int) env('L6_ATTRIBUTION_TIMEOUT_SECONDS', 10))),
     ],
 
     /*
